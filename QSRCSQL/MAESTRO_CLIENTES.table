@@ -1,0 +1,36 @@
+      --%METADATA                                                      *
+      -- %TEXT Maestro de clientes                                     *
+      --%EMETADATA                                                     *
+-- ============================================================================
+-- Tabla: MAESTRO_CLIENTES
+-- Sistema: TSTAMSTCLI
+-- Descripción: Tabla maestro de clientes
+-- ============================================================================
+create or replace table MAESTRO_CLIENTES
+for system name TSTAMSTCLI
+(
+ ID_CLIENTE        for column IDCLIENTE integer
+                   generated always as identity (start with 1, increment by 1),
+ NOMBRES_CLIENTE   for column NOMCLIENTE varchar(100)  not null default '',
+ TIPO_CLIENTE      for column TIPCLIENTE char(1)       not null default 'N',
+ GENERO            for column CODGENERO  char(1)       not null default 'M',
+ FECHA_NACIMIENTO  for column FECNACIMIE date          not null default ,
+
+ constraint TSTAMSTCLI_PK primary key (IDCLIENTE),
+ constraint TSTAMSTCLI_TIPCLIENTE_CST check (TIPCLIENTE in ('N', 'J')),
+ constraint TSTAMSTCLI_CODGENERO_CST  check (CODGENERO in ('M', 'F')),
+ constraint TSTAMSTCLI_FECNACIMIE_CST check (FECNACIMIE <= DATE('9999-12-31'))
+)
+rcdfmt TSTRMSTCLI;
+
+COMMENT ON TABLE TSTAMSTCLI
+  IS 'Tabla maestra de clientes';
+
+
+COMMENT ON COLUMN TSTAMSTCLI (
+ ID_CLIENTE       is 'Identificador único del cliente',
+ NOMBRES_CLIENTE  is 'Nombres del cliente',
+ TIPO_CLIENTE     is 'Tipo de cliente (N: Natural, J: Jurídico)',
+ GENERO           is 'Género del cliente (M: Masculino, F: Femenino)',
+ FECHA_NACIMIENTO is 'Fecha de nacimiento del cliente'
+);
