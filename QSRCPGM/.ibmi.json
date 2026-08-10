@@ -1,0 +1,10 @@
+{
+    "build": {
+        "tgtCcsid": "*JOB",
+        "objlib": "&CURLIB",
+        "actgrp": "QILE",
+        "dftactgrp": "N",
+        "option": ["*SRCSTMT", "*NODEBUGIO", "*GEN"],
+        "bnddir": "QSys.Lib/QC2LE.BndDir"
+    }
+}

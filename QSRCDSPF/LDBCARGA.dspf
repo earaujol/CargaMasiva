@@ -1,0 +1,111 @@
+     A* ============================================================================
+     A* Display File: LDBCARGA
+     A* Sistema: TSLDCARGA
+     A* Descripción: Pantalla para carga masiva de clientes desde Excel
+     A* Tamaño: 27x132 (27 filas, 132 columnas)
+     A* ============================================================================
+     A* Autoria:
+     A*   Proyecto: Carga Masiva de Clientes
+     A*   Fecha: 2026-07-26
+     A* ============================================================================
+     A
+     A                                      DSPSIZ(27 132)
+     A                                      INDARA
+     A                                      CHARSIZ(*MONO)
+     A
+     A* ============================================================================
+     A* PANEL PRINCIPAL - MNSCREEN
+     A* ============================================================================
+     A
+     A          R MNSCREEN
+     A                                      CF01(01 'INSERT')
+     A                                      CF09(09 'LOAD')
+     A                                      CF12(12 'EXIT')
+     A
+     A                                  1  2'***  CARGA MASIVA DE CLIENTES  ***'
+     A                                      COLOR(BLU)
+     A                                  1110'LDBCARGA'
+     A                                      DSPATR(HI)
+     A
+     A                                  3  2'Pantalla de Carga de Clientes desde'
+     A                                      ' Archivo Excel'
+     A                                  4  2'===================================='
+     A                                      '===================================='
+     A
+     A                                  6  2'Ruta del archivo: /home/EARAUJOL/c'
+     A                                      'arga_clientes.xlsx'
+     A                                      COLOR(YEL)
+     A
+     A                                  8  2'Estadísticas de Carga:'
+     A                                  9  2'_____________________________________'
+     A
+     A                                 10 15'Registros Procesados:'
+     A                 WREGCNT        5  0 10 38
+     A                                      DSPATR(PR)
+     A
+     A                                 11 15'Registros Insertados:'
+     A                 WINSERT        5  0 11 38
+     A                                      DSPATR(PR)
+     A
+     A                                 12 15'Registros con Error:'
+     A                 WERRORS        5  0 12 38
+     A                                      DSPATR(PR)
+     A
+     A                                 14  2'Información de Proceso:'
+     A                 WMESSAGE      80  O 15  2
+     A                                      DSPATR(HI)
+     A
+     A                                 24  2'Opciones: F1=Insertar en BD  F9=Leer desde Excel  F12=Salir'
+     A                                      COLOR(YEL)
+     A
+     A* ============================================================================
+     A* SUBFILE - CARGSFIL (Registros Cargados)
+     A* ============================================================================
+     A
+     A          R CARGSFIL
+     A                                      SFL
+     A                                      SFLAC(SFLNXT)
+     A
+     A                 SFIDCLI        7  0O  2  2
+     A                                      EDTCDE(Z)
+     A                 SFNMCLI       30  AO  2 12
+     A                 SFTPCLI        1  AO  2 45
+     A                 SFGENERO       1  AO  2 50
+     A                 SFFECNAC      10  AO  2 56
+     A                                      EDTCDE(Y)
+     A                 SFMENSAJE     50  AO  2 72
+     A
+     A* ============================================================================
+     A* CONTROL DEL SUBFILE - CARGCTL
+     A* ============================================================================
+     A
+     A          R CARGCTL
+     A                                      SFLCTL(CARGSFIL)
+     A                                      SFLPAG(10)
+     A                                      SFLDSP
+     A                                      SFLDSPCTL
+     A                                      OVERLAY
+     A                                      CF01(01 'INSERT')
+     A                                      CF09(09 'LOAD')
+     A                                      CF12(12 'EXIT')
+     A
+     A                                  2  2'*** CLIENTES CARGADOS ***'
+     A                                      COLOR(BLU)
+     A                                      DSPATR(HI)
+     A
+     A                                  4  2'ID      Nombre Cliente        Tipo'
+     A                                      ' Genero  Fecha Nac.  Mensaje'
+     A                                      DSPATR(UL)
+     A
+     A  40                                  SFLEND
+     A  41                                  SFLCLR
+     A  42                                  SFLDLT
+     A
+     A                 RCDNBR         5  0H SFLRCDNBR
+     A
+     A                                 22  2'Página:'
+     A                 WPAGE          3  0O 22 15
+     A                                      EDTCDE(Z)
+     A
+     A                                 24  2'Opciones: F1=Insertar en BD  F9=Leer desde Excel  F12=Salir'
+     A                                      COLOR(YEL)
