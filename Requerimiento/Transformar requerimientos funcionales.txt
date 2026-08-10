@@ -1,0 +1,10 @@
+---------------------------------------------
+Transformar requerimientos funcionales a requerimientos técnicos accionables
+---------------------------------------------
+Framework MIRA para transformar requermientos
+M-apear: Captura el requerimiento tal como llega
+I-Interrogar:Usa la IA para auditar: ambiguedades, supuestos y vacíos regulatorios
+R-efinar:Reescribir ya una vez  revisado con el negocio
+A-ccionar:Transformar el requerimiento en historias técnicas accionables
+
+
